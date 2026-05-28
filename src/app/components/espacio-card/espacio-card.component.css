@@ -1,0 +1,95 @@
+/* Tarjeta principal: height 100% para que todas las cards igualen el alto de la fila */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+
+/* Imagen del espacio */
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+}
+
+.card-body p {
+  margin: 2px 0;
+  font-size: 0.92rem;
+  color: #555;
+}
+
+/* Disponibilidad: azul = disponible, gris = no disponible (tarea c) */
+.disponibilidad {
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.disponible {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.no-disponible {
+  background-color: #e5e7eb;
+  color: #6b7280;
+}
+
+/* Mensaje alta capacidad */
+.alta-capacidad {
+  color: #d97706;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+/* Botón seleccionar */
+.btn-seleccionar {
+  margin-top: auto;
+  padding: 8px 16px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-seleccionar:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.btn-seleccionar:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}

@@ -1,0 +1,69 @@
+<!-- Formulario de reserva con data binding bidireccional mediante [(ngModel)] -->
+<div class="form-container">
+  <h3 class="form-titulo">Reservar: {{ espacio.nombre }}</h3>
+
+  <!-- Mensaje de alerta para validaciones -->
+  <div class="alerta" *ngIf="mensajeAlerta">
+    {{ mensajeAlerta }}
+  </div>
+
+  <form (ngSubmit)="guardarReserva()">
+
+    <!-- Campo: Responsable -->
+    <div class="form-group">
+      <label for="responsable">Responsable</label>
+      <!-- [(ngModel)]: enlaza el campo con la propiedad del componente (two-way binding) -->
+      <input
+        type="text"
+        id="responsable"
+        [(ngModel)]="responsable"
+        name="responsable"
+        placeholder="Nombre del responsable (mín. 3 caracteres)"
+        class="form-input">
+    </div>
+
+    <!-- Campo: Fecha -->
+    <div class="form-group">
+      <label for="fecha">Fecha</label>
+      <input
+        type="date"
+        id="fecha"
+        [(ngModel)]="fecha"
+        name="fecha"
+        class="form-input">
+    </div>
+
+    <!-- Campo: Hora -->
+    <div class="form-group">
+      <label for="hora">Hora</label>
+      <input
+        type="time"
+        id="hora"
+        [(ngModel)]="hora"
+        name="hora"
+        class="form-input">
+    </div>
+
+    <!-- Campo: Carrera solicitante (tarea d) -->
+    <div class="form-group">
+      <label for="carrera">Carrera solicitante</label>
+      <input
+        type="text"
+        id="carrera"
+        [(ngModel)]="carrera"
+        name="carrera"
+        placeholder="Ej: Ingeniería en Sistemas"
+        class="form-input">
+    </div>
+
+    <!-- Botones del formulario -->
+    <div class="form-botones">
+      <button type="submit" class="btn-guardar">Guardar reserva</button>
+      <!-- Botón limpiar formulario (tarea f) -->
+      <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">
+        Limpiar formulario
+      </button>
+    </div>
+
+  </form>
+</div>

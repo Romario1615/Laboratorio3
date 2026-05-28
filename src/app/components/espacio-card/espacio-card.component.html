@@ -1,0 +1,29 @@
+<!-- Tarjeta de espacio académico -->
+<div class="card">
+
+  <!-- Imagen representativa del espacio (tarea i) -->
+  <img [src]="espacio.imagen" [alt]="espacio.nombre" class="card-img">
+
+  <div class="card-body">
+    <h3 class="card-title">{{ espacio.nombre }}</h3>
+
+    <p><strong>Tipo:</strong> {{ espacio.tipo }}</p>
+    <p><strong>Capacidad:</strong> {{ espacio.capacidad }} personas</p>
+    <p><strong>Ubicación:</strong> {{ espacio.ubicacion }}</p>
+
+    <!-- Mensaje especial para espacios de alta capacidad (tarea e) -->
+    <p class="alta-capacidad" *ngIf="espacio.capacidad > 50">
+      &#9733; Espacio de alta capacidad
+    </p>
+
+    <!-- Disponibilidad con colores: azul=disponible, gris=no disponible (tarea c) -->
+    <p class="disponibilidad" [ngClass]="espacio.disponible ? 'disponible' : 'no-disponible'">
+      {{ espacio.disponible ? 'Disponible' : 'No disponible' }}
+    </p>
+
+    <!-- Botón activo solo si el espacio está disponible -->
+    <button class="btn-seleccionar" (click)="seleccionar()" [disabled]="!espacio.disponible">
+      Seleccionar
+    </button>
+  </div>
+</div>
